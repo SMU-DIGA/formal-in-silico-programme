@@ -667,3 +667,7 @@ main .g-stage{height:min(70vh,620px)}
 .wh-leg .wt{width:16px;height:12px;border-radius:2px}
 .where figcaption{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
 @media (max-width:480px){.where{padding:16px 14px 14px}.wh-lab{width:auto}}
+
+/* arXiv reference under the hero subtitle */
+.paper-ref{font:500 14px/1.5 var(--mono);color:var(--muted);margin:-8px 0 20px}
+.paper-ref a{color:var(--math)}

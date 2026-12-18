@@ -41,6 +41,7 @@
   <a class="paper-icon" href="../assets/paper.pdf" title="阅读论文：Machine-Checked Triple Correctness of Scientific Simulations（PDF，英文）" aria-label="阅读论文：Machine-Checked Triple Correctness of Scientific Simulations（PDF，英文）"><svg viewBox="0 0 48 60" width="40" height="50" aria-hidden="true"><path d="M4 2h28l12 12v42a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="var(--surface)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 2v12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 26h24M10 33h28M10 40h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/><text x="24" y="53" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="currentColor">PDF</text></svg></a>
   </div>
   <p class="sub">计算机模拟的三重正确：物理、数学、软件</p>
+  <p class="paper-ref">论文：<a href="https://arxiv.org/abs/2612.27284"><i>Machine-Checked Triple Correctness of Scientific Simulations</i>，arXiv:2612.27284</a> [cs.CE] &middot; <a href="../assets/paper.pdf">本站 PDF</a>（英文）</p>
   <p class="lead">材料设计、药物筛选、结构安全评估越来越依赖计算机模拟给出的数字。这些数字从方程出发，经过离散化、迭代算法和并行程序，最后落在 IEEE 754 浮点数上。一个模拟结果要可信，必须同时满足三重正确：<b>物理上正确</b>（模型描述了真实世界），<b>数学上正确</b>（求解的确实是模型的方程，误差有界），<b>软件上正确</b>（程序忠实地执行了算法，浮点误差有界）。今天这三者分别靠实验对比、数值经验和软件测试来担保，而且彼此纠缠：结果与实验不符时，说不清错在模型、离散还是代码。据我们所知，本项目第一个对同一个计算同时建立三者：数学正确与软件正确由机器检查的证明给出（Lean；TLA+、Frama-C 与经过证明的检查器），物理正确由预先登记、可追溯的实验观测确认，全部记在同一份账本里。数学与软件的误差被严格界定之后，与实验的偏差就只剩模型本身与测量的不确定度，模型误差得到严格的界，而不是在假定数值已经收敛之后估计。</p>
   <div class="judgments" aria-label="四类判断">
     <div class="j m"><span class="k">PDE</span><span class="e">‖<i class="v">u</i> − <i class="v">u<sub>h</sub></i>‖ ≤ (<i class="v">M</i>/<i class="v">α</i>) · inf ‖<i class="v">u</i> − <i class="v">v<sub>h</sub></i>‖</span></div>
@@ -110,6 +111,9 @@
   <h2>动态</h2>
   <div class="prose"><p>五个领域新增的功能、研究结果，以及论文与本网站的变化，新的在前。逐项状态见<a href="progress.html">进度</a>；这里引用的命题都登记在可信账本中。</p></div>
   <ol class="news">
+    <li><time datetime="2026-12-18">2026-12-18</time><ul>
+      <li><span class="tag n">论文</span><b>论文已上 arXiv：<a href="https://arxiv.org/abs/2612.27284">arXiv:2612.27284</a> [cs.CE]。</b><i>Machine-Checked Triple Correctness of Scientific Simulations</i>（Xinrun Wang、Chang Yang）现在可在 arXiv 阅读和引用；链接在本页顶部标题下方，PDF 图标旁。命题与结果均未改变。</li>
+    </ul></li>
     <li><time datetime="2026-12-14">2026-12-14</time><ul>
       <li><span class="tag n">纲领</span><b>为什么模拟不能靠眼睛验收：论文与<a href="#s1">&sect;1</a>加入与图形学、游戏的对比。</b>论文引言和本页 &sect;1 现在把科学模拟与计算机图形学、游戏做了对比。渲染出来的一帧画面只要观众看不出错就算正确，而且每一帧都由看着屏幕的人当场验收；模拟之所以要算，是因为答案还不知道，所以它的可信度只能来自产生它的过程：每个近似都写明，每一份误差都有界。只改文字，没有命题或结果变化。</li>
     </ul></li>
@@ -119,14 +123,14 @@
       <li><span class="tag n">DFT</span><b>验收任务 D7、D8（金属）：证明了更锐的 Fermi&ndash;Dirac 界，预检表明还不够&mdash;&mdash;一个否定的结果。</b>Fermi&ndash;Dirac 检查器在 Al 的任务卡设置上无法闭合它的 Newton&ndash;Kantorovich 检验。该检验需要 4<i class="v">a</i>&eta;<sub>T</sub>&nbsp;&le;&nbsp;<i class="v">b</i><sup>2</sup>&nbsp;&asymp;&nbsp;0.051，而卡片截断处的预检给出 794&ndash;823（DFT-E283、E288）。所涉常数的三个更锐的界现已在 Lean 中证明（DFT-G880&ndash;G909，T3），但没有检查器使用它们。在卡片截断处对已证常数的浮点预检给出约 7，同一次运行原来是 817（两个常数上分别是 11 倍与 76 倍）。取最有利的残差时是 0.20。新界没有触及的项单独就给出 0.117。因此由这些界构造的检查器无法闭合这张卡（NO-GO；浮点估计，不是证书；E457&ndash;E459）。它还需要一个二阶界和更精确的驱动输出。D7 仍是计划 R，这个结果如实记录。</li>
       <li><span class="tag n">DFT</span><b>验收任务 D8（Fe，共线自旋）：LSDA 可靠性定理已证明；第一个很小的测试算例被拒绝，并更正了此前的一个估计。</b>三维共线 LSDA 检查的可靠性定理现已无条件地有机器证明（DFT-G825&ndash;G834，T3）。生成程序与入口外壳已有，但还没有登记检查器入口（G835、G836）。加了线程上限和保持结果相等的成本补丁之后（G837、G838），一个很小算例（<i class="v">Q</i>&nbsp;=&nbsp;2 的 H 原子）上的第一次 LSDA 检查不到 3 分钟跑完。它在 Newton&ndash;Kantorovich 检验处被拒绝（E425）。原因是自旋插值 PW92 关联的一个界对自旋极化取了一致的上界（E426）。自旋局部的版本现已证明并接入，它从不比旧的界差（G839&ndash;G842）。第二个界已证明但尚未接入（G843），第三个界在纸面上核对过（E430）。估计三者合起来能让这个小算例以约 8% 的余量通过（外推，未运行；E429）。一项更正：此前一次决策运行预期 2.5 倍的余量，但它用了一个不成立的界（均方常数配上逐点权重）。它的结论由 E429 取代。D8 的任务卡命令照旧被拒绝（G730、E380），TRUST.md 不变。</li>
     </ul></li>
+  </ol>
+  <details class="news-more"><summary>更早：2026-09-27 至 11-17</summary>
+  <ol class="news">
     <li><time datetime="2026-11-17">2026-11-17</time><ul>
       <li><span class="tag n">DFT</span><b>验收任务 D11：ABINIT 任务卡的物理现在被精确提出并在缩减设置上得到检查；任务卡本身仍是 R。</b>任务卡的 ABINIT 输入所需的四项功能都已具备：Teter 1993 Padé LDA（<code>ixc 1</code>）作为带可靠性证明的交换关联插件（DFT-G750&ndash;G755）；HGH <code>pspcod 3</code> 赝势，其无理的非对角系数由检查器精确形成（G756、G757）；一个 k 列表中的多个 Monkhorst&ndash;Pack 平移，以及由检查器复核的点群约化（G758&ndash;G760、G770&ndash;G773）；ABINIT 10.0.3 的缺省 FFT 网格规则（21 个参考输出全部复现；E405，测试）。转换器现在接受任务卡输入，以前是拒绝（E318）。只把截断能和 k 网格缩小时，任务卡输入最高在 3.5&nbsp;Ha、2&times;2&times;2 加任务卡的四个平移（32 个 k 点，网格 15³；G774）得到证书，DFTK 对同一离散问题的答案在认证区间内，回显等于转换后的问题。这些是能力记录，不是部分完成：任务卡要求 25&nbsp;Ha、864 个 k 点（36³），按现有路线估计约 10⁴ CPU-h、至少 100&nbsp;GB，所以 D11 仍是 R（第四个 DFT R，不计入门槛）。平面波基组枚举的一条已证明相等的快速路线（G775&ndash;G778）输出逐字相同，在这些运行上快 1.2&ndash;1.9 倍。</li>
       <li><span class="tag n">DFT</span><b>验收任务 D8：三维共线自旋（LSDA）检查器的第一批证明；还没有证书。</b>在一般晶格路线上定义了共线 LSDA 模型（两个自旋通道、公共化学势、自旋插值 PW92；非极化极限就是现有的 LDA 模型），其 Newton&ndash;Kantorovich 可靠性定理的大部分前提已有机器证明（DFT-G780&ndash;G824，T3）。还缺：一个常数的高频部分、其余的步长界与半径、化学势线、证书上的定理以及检查器入口。在这些完成之前，D8 的任务卡命令照旧被拒绝（G730、E380），TRUST.md 不变。DFTK 的共线计算为后面的小算例给出已知答案（E420、E421；只是测试）。</li>
       <li><span class="tag n">检查</span><b>两个对负载敏感的单元测试改为与负载无关。</b>CALPHAD 进程树终止的测试现在把记录的 CPU 时间与忙进程自己报告的 CPU 时间比较，不再用固定下限；C5 判定测试给检查器一小时墙钟而不是五分钟（它的工作量由固定的盒子预算限定）。两者都只在机器满载时失败过。只改测试代码，没有改检查器。</li>
     </ul></li>
-  </ol>
-  <details class="news-more"><summary>更早：2026-09-27 至 11-15</summary>
-  <ol class="news">
     <li><time datetime="2026-11-15">2026-11-15</time><ul>
       <li><span class="tag n">DFT</span><b>含离子–离子项的总能量 [E]，由检查器一行给出。</b> 此前检查器的能量行不含离子–离子（Ewald）能，所以任何任务卡的 [E] 项都无法满足。新选项 <code>--total</code>（<code>certify-pw3d CERT --total</code>、<code>fis dft run --total</code>）由证书本身构造 Ewald 问题（同一晶格、原子位置与赝势电荷），用一般 Ewald 检查器检查，并把每个晶胞的总能量作为区间打印；区间包含认证解的总能量，这一点在 Lean 中对零温路线与 Fermi–Dirac 路线都已证明（DFT-G700–G704）。在小算例上（D10 脚本的 AlAs、GaAs、MgO；2×2×2，各约 3 分钟），DFTK 打印的总能量都在区间内，不加选项时输出与以前逐字节相同（E360）。表格命令 <code>fis dft ladder</code> 的 [E] 列现在是总能量。D12 已认证的点（10&nbsp;Ha，4×4×4）还没有用它重跑，所以 D12 仍没有完整的点。</li>
       <li><span class="tag n">DFT</span><b>任务 D10：DFTK 脚本与证书之间的比较报告。</b> <code>fis dft compare --script S.jl --dftk-output OUT --checker-output CHECK</code> 打印脚本的精确换算、认证的问题是否就是脚本的问题（包括 DFTK 的 FFT 尺寸），以及 DFTK 的总能量与网格能隙：在认证区间内，或差多少 hartree（G705；这是比较，不是证书）。在降到 1.5&nbsp;Ha、2×2×2 的任务卡脚本上，DFTK 的两个数都在区间内（E361）。任务卡设置本身没有运行。</li>
@@ -882,7 +886,7 @@
 </div>
 
 <footer><div class="in">
-  <span>Formal in Silico · 项目纲领 v0.5 · 随项目演进修订<span class="updated"> · 更新于 <time datetime="2026-12-14T08:09+08:00">2026-12-14 08:09 UTC+8</time></span></span>
+  <span>Formal in Silico · 项目纲领 v0.5 · 随项目演进修订<span class="updated"> · 更新于 <time datetime="2026-12-18T11:34+08:00">2026-12-18 11:34 UTC+8</time></span></span>
   <span><a href="progress.html">进度</a> · <a href="showcases.html">成果展示</a> · <a href="dft.html">DFT</a> · <a href="fem.html">FEM</a> · <a href="md.html">MD</a> · <a href="calphad.html">CALPHAD</a> · <a href="csp.html">CSP</a> · <a href="../" hreflang="en">English</a></span>
 </div></footer>
 </body>
